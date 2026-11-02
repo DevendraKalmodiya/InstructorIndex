@@ -32,13 +32,18 @@ export default function Callback() {
 
       // Rule 1: Login CSRF check against sessionStorage
       const savedState = sessionStorage.getItem('oauth_state');
+      // Delete stored state immediately on use to prevent reuse
       sessionStorage.removeItem('oauth_state');
 
       // Rule 2: Clean URL immediately
       window.history.replaceState({}, document.title, window.location.pathname);
 
-      if (!code || !state || !savedState || state !== savedState) {
-        setError('CSRF validation failed: State parameter mismatch or expired session.');
+      // Explicitly reject missing, undefined string, or mismatched state
+      const isInvalidState = !state || state === 'undefined' || state === 'null';
+      const isInvalidSaved = !savedState || savedState === 'undefined' || savedState === 'null';
+
+      if (!code || isInvalidState || isInvalidSaved || state !== savedState) {
+        setError('CSRF validation failed: Missing, invalid, or mismatched state parameter.');
         return;
       }
 
@@ -102,3 +107,4 @@ export default function Callback() {
     </div>
   );
 }
+
