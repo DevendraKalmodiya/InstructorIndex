@@ -6,6 +6,12 @@ import cloudinary from "../utils/cloudinary.js";
 
 export const register = async (req, res) => {
   try {
+    if (process.env.LEGACY_LOGIN !== 'true') {
+      return res.status(403).json({
+        success: false,
+        message: "Direct registration is disabled. Please sign up via Career Hub.",
+      });
+    }
     const { name, email, password, role } = req.body;
 
     if (!name || !email || !password || !role) {
@@ -43,6 +49,12 @@ export const register = async (req, res) => {
 
 export const login = async (req, res) => {
   try {
+    if (process.env.LEGACY_LOGIN !== 'true') {
+      return res.status(403).json({
+        success: false,
+        message: "Password login is disabled. Please sign in via Career Hub.",
+      });
+    }
     const { email, password } = req.body;
     if (!email || !password) {
       return res.status(400).json({

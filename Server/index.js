@@ -4,6 +4,7 @@ import connectDB from "./utils/db.js"
 import userRoute from "./routes/user.route.js"
 import courseRoute from "./routes/course.route.js"
 import mediaRoute from "./routes/media.route.js"
+import authRoute from "./routes/auth.route.js"
 import cookieParser from "cookie-parser"
 import cors from "cors"
 import path from "path"
@@ -37,6 +38,7 @@ const _dirname = path.resolve()
 
 // apis
 app.use("/api/v1/media", mediaRoute)
+app.use("/api/v1/auth", authRoute)
 app.use("/api/v1/user", userRoute)
 app.use("/api/v1/course", courseRoute)
 
