@@ -28,14 +28,22 @@ const Navbar = () => {
     }
     return (
         <div className='bg-gray-900 z-50 w-full py-3 fixed top-0'>
-            <div className='max-w-7xl mx-auto flex justify-between'>
-                {/* logo section */}
-                <Link to='/'>
-                    <div className='flex gap-1'>
-                        <GraduationCap className='text-gray-300 w-10 h-10' />
-                        <h1 className='text-gray-300 text-3xl font-bold '>Logo</h1>
-                    </div>
-                </Link>
+            <div className='max-w-7xl mx-auto flex justify-between items-center'>
+                {/* logo section with Career Hub link */}
+                <div className='flex items-center gap-4'>
+                    <a
+                        href={import.meta.env.VITE_HUB_URL || 'http://localhost:5174'}
+                        className='text-xs font-semibold text-gray-400 hover:text-white flex items-center gap-1.5 transition-colors border border-gray-700 hover:border-gray-500 rounded-lg px-2.5 py-1.5 bg-gray-800/60'
+                    >
+                        <span>&larr;</span> Career Hub
+                    </a>
+                    <Link to='/'>
+                        <div className='flex gap-1 items-center'>
+                            <GraduationCap className='text-gray-300 w-8 h-8' />
+                            <h1 className='text-gray-300 text-2xl font-bold'>InstructorIndex</h1>
+                        </div>
+                    </Link>
+                </div>
 
                 {/* menu section */}
                 <nav>
