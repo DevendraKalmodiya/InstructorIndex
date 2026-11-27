@@ -30,6 +30,13 @@ const Login = () => {
         window.location.href = `${hubUrl}/authorize?client_id=learn&redirect_uri=${encodeURIComponent(redirectUri)}&state=${encodeURIComponent(state)}`;
     }
 
+    React.useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('auto_sso') === '1') {
+            handleHubLogin();
+        }
+    }, []);
+
     const handleChange = (e) => {
         const {name, value} = e.target
         setInput((prev) => ({
