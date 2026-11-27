@@ -82,7 +82,7 @@ export const exchangeCode = async (req, res) => {
       .cookie('token', token, {
         httpOnly: true,
         secure: isProduction,
-        sameSite: isProduction ? 'lax' : 'none',
+        sameSite: 'lax',
         maxAge: 24 * 60 * 60 * 1000,
       })
       .status(200)
