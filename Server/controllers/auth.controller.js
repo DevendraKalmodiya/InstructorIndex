@@ -98,6 +98,7 @@ export const exchangeCode = async (req, res) => {
         },
       });
   } catch (error) {
+    console.error('[Auth Exchange Error]', error?.name || 'Error', error?.message || '');
     return res.status(500).json({
       success: false,
       message: 'Failed to complete authentication exchange',
