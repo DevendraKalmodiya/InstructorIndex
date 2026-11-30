@@ -5,6 +5,7 @@ import Home from './Pages/Home'
 import Courses from './Pages/Courses'
 import Login from './Pages/auth/Login'
 import Signup from './Pages/auth/Signup'
+import Callback from './Pages/auth/Callback'
 import Footer from './components/Footer'
 import Profile from './Pages/Profile'
 import Admin from './Pages/admin/Admin'
@@ -32,6 +33,10 @@ const router = createBrowserRouter([
    {
     path:"/signup",
     element: <><Navbar/><Signup/></>
+   },
+   {
+    path:"/auth/callback",
+    element: <Callback/>
    },
    {
     path:"/profile",
@@ -72,7 +77,9 @@ const router = createBrowserRouter([
     ]
    },
 
-])
+], {
+  basename: import.meta.env.VITE_BASE_PATH || '/'
+})
 
 
 const App = () => {
